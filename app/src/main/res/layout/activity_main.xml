@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F2F2"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Заголовок -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Калькулятор електричних навантажень"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:gravity="center"
+            android:paddingBottom="24dp"/>
+
+        <!-- Карточка з формою вводу -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
+            android:backgroundTint="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Поле 1: Номінальна потужність ЕП -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Номінальна потужність ЕП (кВт):"
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:paddingBottom="5dp"/>
+
+                <EditText
+                    android:id="@+id/etPowerEP1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Введіть значення"
+                    android:inputType="numberDecimal"
+                    android:padding="12dp"
+                    android:background="@drawable/edit_text_background"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Поле 2: Коефіцієнт використання -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Коефіцієнт використання:"
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:paddingBottom="5dp"/>
+
+                <EditText
+                    android:id="@+id/etUtilizationEP6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Введіть значення"
+                    android:inputType="numberDecimal"
+                    android:padding="12dp"
+                    android:background="@drawable/edit_text_background"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Поле 3: Коефіцієнт реактивної потужності -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Коефіцієнт реактивної потужності:"
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:paddingBottom="5dp"/>
+
+                <EditText
+                    android:id="@+id/etReactiveFactorEP4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Введіть значення"
+                    android:inputType="numberDecimal"
+                    android:padding="12dp"
+                    android:background="@drawable/edit_text_background"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- Кнопка розрахунку -->
+                <Button
+                    android:id="@+id/btnCalculate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Обрахувати"
+                    android:textSize="16sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#4E8D7C"
+                    android:padding="12dp"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Заголовок результатів -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Результати:"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:paddingBottom="12dp"/>
+
+        <!-- Карточка з результатами -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
+            android:backgroundTint="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Результати для ШР -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Для ШР1-ШР3:"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4E8D7C"
+                    android:paddingBottom="8dp"/>
+
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowGroupUtilization"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowEffectiveNumEP"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowPowerCoefficient"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowActiveLoad"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowReactiveLoad"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowTotalPowerResult"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowGroupCurrent"/>
+
+                <!-- Роздільник -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#DDDDDD"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- Результати для цеху -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Для цеху в цілому:"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4E8D7C"
+                    android:paddingBottom="8dp"/>
+
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowGroupUtilizationShop"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowEffectiveNumEPShop"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowPowerCoefficientShop"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowActiveLoadShop"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowReactiveLoadShop"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowTotalPowerShop"/>
+                <include layout="@layout/result_row"
+                    android:id="@+id/rowGroupCurrentShop"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>

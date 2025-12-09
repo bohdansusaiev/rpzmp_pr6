@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">Електричні Навантаження</string>
+
+    <!-- Заголовки -->
+    <string name="main_title">Калькулятор електричних навантажень</string>
+    <string name="results_title">Результати:</string>
+    <string name="results_shr_title">Для ШР1-ШР3:</string>
+    <string name="results_shop_title">Для цеху в цілому:</string>
+
+    <!-- Поля вводу -->
+    <string name="label_power_ep1">Номінальна потужність ЕП (кВт):</string>
+    <string name="label_utilization_ep6">Коефіцієнт використання:</string>
+    <string name="label_reactive_factor_ep4">Коефіцієнт реактивної потужності:</string>
+
+    <string name="hint_enter_value">Введіть значення</string>
+
+    <!-- Кнопки -->
+    <string name="btn_calculate">Обрахувати</string>
+    <string name="btn_clear">Очистити</string>
+
+    <!-- Результати для ШР -->
+    <string name="result_group_utilization">Груповий коефіцієнт використання:</string>
+    <string name="result_effective_num_ep">Ефективна кількість ЕП:</string>
+    <string name="result_power_coefficient">Розрахунковий коефіцієнт активної потужності:</string>
+    <string name="result_active_load">Розрахункове активне навантаження (кВт):</string>
+    <string name="result_reactive_load">Розрахункове реактивне навантаження (кВар):</string>
+    <string name="result_total_power">Повна потужність (кВА):</string>
+    <string name="result_group_current">Розрахунковий груповий струм (А):</string>
+
+    <!-- Результати для цеху -->
+    <string name="result_shop_utilization">Коефіцієнт використання цеху:</string>
+    <string name="result_shop_effective_num">Ефективна кількість ЕП цеху:</string>
+    <string name="result_shop_power_coefficient">Розрахунковий коефіцієнт цеху:</string>
+    <string name="result_shop_active_load">Активне навантаження на шинах 0,38 кВ ТП (кВт):</string>
+    <string name="result_shop_reactive_load">Реактивне навантаження на шинах 0,38 кВ ТП (кВар):</string>
+    <string name="result_shop_total_power">Повна потужність на шинах 0,38 кВ ТП (кВА):</string>
+    <string name="result_shop_current">Груповий струм на шинах 0,38 кВ ТП (А):</string>
+
+    <!-- Повідомлення -->
+    <string name="toast_fill_all_fields">Будь ласка, заповніть всі поля</string>
+    <string name="toast_calculation_success">Розрахунок виконано успішно!</string>
+    <string name="toast_invalid_input">Некоректне значення</string>
+
+    <!-- Placeholder -->
+    <string name="placeholder_value">-</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Вкажіть файли, які потрібно включити або виключити з резервного копіювання -->
+    <!-- Наприклад, виключити кеш -->
+    <exclude domain="sharedpref" path="temp_prefs.xml"/>
+</full-backup-content>
